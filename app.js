@@ -1,7 +1,12 @@
-function greet(name) {
-    return `Hello, ${name}! Welcome to DevOps.`;
-}
+const express = require('express');
 
-console.log(greet("Sai"));
+const app = express();
+const PORT = 3000;
 
-module.exports = greet;
+app.get('/', (req, res) => {
+    res.send('Hello Sai! My Node.js application is running on Kubernetes!');
+});
+
+app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Server running on port ${PORT}`);
+});
