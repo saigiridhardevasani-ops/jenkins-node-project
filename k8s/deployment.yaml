@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sai-node-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: sai-node-app
+  template:
+    metadata:
+      labels:
+        app: sai-node-app
+    spec:
+      containers:
+        - name: sai-node-app
+          image: saigiridhar12/sai-node-app:v5
+          ports:
+            - containerPort: 3000
